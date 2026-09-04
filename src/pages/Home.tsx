@@ -57,7 +57,7 @@ const Home = memo(() => {
   if (data.loading) {
     return (
       <div
-        className="flex items-center justify-center min-h-screen"
+        className="flex items-center justify-center min-h-[70vh]"
         role="status"
         aria-label="Loading profile"
       >
@@ -73,7 +73,7 @@ const Home = memo(() => {
   if (data.error && !data.name) {
     return (
       <div
-        className="flex items-center justify-center min-h-screen"
+        className="flex items-center justify-center min-h-[70vh]"
         role="alert"
         aria-label="Error loading profile"
       >
@@ -86,19 +86,56 @@ const Home = memo(() => {
 
   const enabledContacts = data.contacts.filter((c) => c.enable);
 
-  return (
-    <div className="space-y-16 pb-20">
-      {/* Hero Section with Marquee Background */}
-      <section className="relative min-h-[70vh] flex items-center">
-        {/* X-Crossing Marquee Background */}
-        <Marquee skills={data.skills} />
+  // Split the name so the last name can take a different treatment
+  const [firstName, ...restName] = data.name.split(" ");
+  const lastName = restName.join(" ");
 
-        {/* Hero Content */}
-        <div className="relative z-10 max-w-3xl mx-auto w-full animate-fade-in space-y-12">
-          <div className="flex flex-col md:flex-row items-start gap-8">
-            {/* Photo */}
+  return (
+    <div className="pb-4">
+      {/* Hero */}
+      <section className="relative flex items-center min-h-[60vh] lg:min-h-[68vh]">
+        <div className="grid w-full items-center gap-14 lg:grid-cols-[1.15fr_auto] lg:gap-24 animate-fade-in">
+          {/* Text */}
+          <div className="space-y-8 text-center lg:text-left">
+            <p className="eyebrow">
+              <span className="text-accent">01</span> — hello, i am
+            </p>
+
+            <h1 className="font-display text-5xl font-bold leading-[0.95] tracking-tight sm:text-7xl xl:text-[6.5rem]">
+              <span className="sr-only">{data.name}</span>
+              <span aria-hidden="true" className="block text-paper">
+                {firstName}
+              </span>
+              {lastName ? (
+                <span
+                  aria-hidden="true"
+                  className="block font-serif font-normal italic text-accent"
+                >
+                  {lastName}
+                </span>
+              ) : null}
+            </h1>
+
+            <p className="font-mono text-xs uppercase tracking-[0.35em] text-zinc-400 sm:text-sm">
+              {data.job}
+            </p>
+
+            <p className="mx-auto max-w-xl text-base leading-relaxed text-balance text-zinc-400 lg:mx-0">
+              {data.description}
+            </p>
+
+            <div className="flex justify-center lg:justify-start">
+              <div className="flex items-center gap-2 rounded-full border border-white/10 px-4 py-2 font-mono text-xs text-zinc-400">
+                <MapPin className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+                Remote / Worldwide
+              </div>
+            </div>
+          </div>
+
+          {/* Photo */}
+          <div className="flex justify-center lg:justify-end">
             <div
-              className="relative shrink-0 group cursor-pointer select-none mx-auto md:mx-0"
+              className="relative shrink-0 cursor-pointer select-none group"
               onClick={triggerWave}
               onKeyDown={(e) => {
                 if (e.key === "Enter" || e.key === " ") {
@@ -110,80 +147,60 @@ const Home = memo(() => {
               tabIndex={0}
               aria-label={`Photo of ${data.name}. Click to wave!`}
             >
+              {/* Offset frame */}
+              <div
+                className="absolute -inset-3 rotate-3 rounded-[2.2rem] border border-accent/25 transition-transform duration-500 group-hover:rotate-6"
+                aria-hidden="true"
+              />
               <img
                 src={data.photo}
                 srcSet={`${data.photo}&s=160 1x, ${data.photo}&s=320 2x, ${data.photo}&s=480 3x`}
                 alt={data.name}
-                className="relative w-40 h-40 rounded-4xl object-cover shadow-2xl ring-4 ring-white dark:ring-neutral-900 z-10"
+                className="relative h-44 w-44 rounded-[2rem] object-cover ring-1 ring-white/15 grayscale transition-all duration-500 group-hover:grayscale-0 sm:h-60 sm:w-60 lg:h-72 lg:w-72"
                 loading="eager"
               />
-              <div
-                className={`absolute bottom-2 right-2 z-20 p-2 rounded-2xl bg-white/15 text-white shadow-lg shadow-purple-500/20 glass backdrop-blur-xl`}
-              >
+              <div className="absolute -bottom-3 -right-3 z-10 flex h-12 w-12 rotate-6 items-center justify-center rounded-2xl bg-accent text-2xl shadow-lg transition-transform duration-500 group-hover:rotate-0">
                 <span
-                  className={`text-2xl wave-on-group-hover ${
-                    isWaving ? "animate-wave" : ""
-                  }`}
+                  className={`wave-on-group-hover ${isWaving ? "animate-wave" : ""}`}
                   aria-hidden="true"
                 >
                   👋
                 </span>
               </div>
             </div>
-
-            {/* Info & Description */}
-            <div className="flex-1 space-y-6 text-center md:text-left">
-              {/* Name & Title */}
-              <div>
-                <h1 className="text-3xl md:text-4xl font-bold text-white mb-2">
-                  {data.name}
-                </h1>
-                <p className="text-lg text-purple-200/80 mb-4">{data.job}</p>
-                <div className="flex flex-wrap gap-2 justify-center md:justify-start">
-                  <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg glass text-neutral-400 text-xs border border-white/5">
-                    <MapPin className="w-3 h-3 text-purple-400" />
-                    Remote / Worldwide
-                  </div>
-                  <div className="px-3 py-1.5 rounded-lg glass text-xs text-green-400 border border-green-500/20 flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />
-                    Available for work
-                  </div>
-                </div>
-              </div>
-
-              {/* Description */}
-              <p className="text-neutral-400 leading-relaxed">
-                {data.description}
-              </p>
-            </div>
           </div>
+        </div>
+      </section>
 
-          {/* Contact */}
-          <div className="space-y-4">
-            <h2 className="text-sm font-semibold text-neutral-400 uppercase tracking-wider text-center md:text-left">
-              Contact
-            </h2>
-            <div className="flex flex-wrap gap-3 justify-center md:justify-start">
-              {enabledContacts.map((contact, idx) => (
-                <a
-                  key={`${contact.type}-${idx}`}
-                  href={contact.link}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  className="flex items-center gap-2 px-4 py-2 rounded-lg glass hover:bg-white/10 transition-colors group border border-white/5"
-                >
-                  <SocialIcon
-                    type={contact.type}
-                    className="w-4 h-4 text-neutral-400 group-hover:text-purple-400 transition-colors"
-                  />
-                  <span className="text-sm text-neutral-300 group-hover:text-white transition-colors">
-                    {getContactLabel(contact.type)}
-                  </span>
-                  <span className="sr-only">(opens in new tab)</span>
-                </a>
-              ))}
-            </div>
-          </div>
+      {/* Skills ticker */}
+      <div className="py-14 lg:py-20">
+        <Marquee skills={data.skills} />
+      </div>
+
+      {/* Contact */}
+      <section className="pb-10">
+        <div className="flex items-center gap-4 animate-fade-in">
+          <h2 className="eyebrow">Contact</h2>
+          <span className="h-px flex-1 bg-white/10" aria-hidden="true" />
+        </div>
+
+        <div className="mt-8 flex flex-wrap gap-3">
+          {enabledContacts.map((contact, idx) => (
+            <a
+              key={`${contact.type}-${idx}`}
+              href={contact.link}
+              target="_blank"
+              rel="noreferrer noopener"
+              className="group flex items-center gap-2.5 rounded-full border border-white/10 px-5 py-2.5 font-mono text-sm text-zinc-300 transition-all duration-300 hover:border-accent hover:bg-accent hover:text-ink"
+            >
+              <SocialIcon
+                type={contact.type}
+                className="h-4 w-4 text-zinc-500 transition-colors group-hover:text-ink"
+              />
+              <span>{getContactLabel(contact.type)}</span>
+              <span className="sr-only">(opens in new tab)</span>
+            </a>
+          ))}
         </div>
       </section>
     </div>

@@ -8,7 +8,7 @@ const Experience = memo(() => {
   if (data.loading) {
     return (
       <div
-        className="flex items-center justify-center min-h-screen"
+        className="flex items-center justify-center min-h-[70vh]"
         role="status"
         aria-label="Loading experience"
       >
@@ -22,7 +22,7 @@ const Experience = memo(() => {
   if (data.error && !data.name) {
     return (
       <div
-        className="flex items-center justify-center min-h-screen"
+        className="flex items-center justify-center min-h-[70vh]"
         role="alert"
         aria-label="Error loading experience"
       >
@@ -32,19 +32,20 @@ const Experience = memo(() => {
   }
 
   return (
-    <div className="max-w-3xl mx-auto space-y-8 pb-20 animate-fade-in">
+    <div className="mx-auto w-full max-w-3xl pb-16 animate-fade-in">
       {/* Header */}
-      <div className="text-center space-y-4">
-        <h1 className="text-3xl md:text-4xl font-bold text-white">
+      <section className="pb-14 pt-8 lg:pt-12">
+        <p className="eyebrow">trajectory — where i've been</p>
+        <h1 className="mt-4 text-5xl font-bold tracking-tight text-paper sm:text-6xl">
           Experience
         </h1>
-        <p className="text-neutral-400 max-w-2xl mx-auto">
+        <p className="mt-5 max-w-xl leading-relaxed text-zinc-400">
           My professional journey and work history
         </p>
-      </div>
+      </section>
 
-      {/* Experience List */}
-      <div className="space-y-8 pt-8">
+      {/* Experience Timeline */}
+      <section className="relative ml-2 border-l border-white/10" aria-label="Work history">
         {data.experiences.map((exp, idx) => (
           <ExperienceItem
             key={`${exp.company}-${idx}`}
@@ -53,7 +54,7 @@ const Experience = memo(() => {
             isLast={idx === data.experiences.length - 1}
           />
         ))}
-      </div>
+      </section>
     </div>
   );
 });

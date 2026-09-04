@@ -10,6 +10,9 @@ interface PortfolioCardProps {
 export const PortfolioCard = memo(({ item, index }: PortfolioCardProps) => {
   const hasImage = !!item.image && !item.text;
   const displayContent = item.text || item.icon;
+  const stack = item.stack ?? [];
+  const visibleStack = stack.slice(0, 4);
+  const extraStack = stack.length - visibleStack.length;
 
   return (
     <a
@@ -17,77 +20,56 @@ export const PortfolioCard = memo(({ item, index }: PortfolioCardProps) => {
       target={item.link ? '_blank' : undefined}
       rel={item.link ? 'noreferrer noopener' : undefined}
       className="
-                group relative flex flex-col h-full rounded-3xl overflow-hidden
-                glass-panel border border-white/5 hover:border-purple-500/30
-                transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl hover:shadow-purple-500/10
+                group relative -mx-2 grid grid-cols-[auto_1fr_auto] items-center gap-4 border-b border-white/10
+                px-2 py-7 transition-colors duration-300 hover:bg-white/[0.03] sm:-mx-4 sm:grid-cols-[3rem_auto_1fr_auto] sm:gap-8 sm:px-4 sm:py-9
             "
       style={{ animationDelay: `${index * 100}ms` }}
     >
-      {/* Image / Cover */}
-      <div className="relative aspect-[4/3] overflow-hidden bg-black/20">
-        {hasImage ? (
-          <>
-            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-60 z-10" />
-            <img
-              src={item.image}
-              alt={item.title}
-              className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700"
-              loading="lazy"
-            />
-          </>
-        ) : (
-          <div className="w-full h-full flex items-center justify-center text-6xl select-none bg-gradient-to-br from-purple-500/20 to-blue-500/20">
-            {displayContent}
-          </div>
-        )}
+      {/* Index */}
+      <span className="font-mono text-sm text-zinc-600 transition-colors duration-300 group-hover:text-accent">
+        {String(index + 1).padStart(2, '0')}
+      </span>
 
-        {/* Floating Action Button */}
-        {item.link && (
-          <div
-            className="absolute top-4 right-4 z-20 w-10 h-10 glass rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-2 group-hover:translate-y-0 hover:bg-white hover:text-white"
-            aria-hidden="true"
-          >
-            <ArrowUpRight className="w-5 h-5" />
-          </div>
+      {/* Thumbnail */}
+      <div className="hidden h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] sm:flex">
+        {hasImage ? (
+          <img
+            src={item.image}
+            alt={item.title}
+            className="h-full w-full object-cover grayscale transition-all duration-500 group-hover:scale-105 group-hover:grayscale-0"
+            loading="lazy"
+          />
+        ) : (
+          <span className="select-none text-3xl" aria-hidden="true">
+            {displayContent}
+          </span>
         )}
       </div>
 
-      {/* Content */}
-      <div className="p-6 flex flex-col flex-1 relative">
-        {/* Glow Effect */}
-        <div
-          className="absolute inset-0 bg-gradient-to-b from-white/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
-          aria-hidden="true"
-        />
+      {/* Body */}
+      <div className="min-w-0">
+        <h3 className="text-xl font-bold tracking-tight text-paper transition-colors duration-300 group-hover:text-accent sm:text-2xl">
+          {item.title}
+        </h3>
 
-        <div className="relative z-10">
-          <h3 className="text-xl font-bold text-white mb-2 group-hover:text-purple-300 transition-colors">
-            {item.title}
-          </h3>
+        <p className="mt-1.5 line-clamp-2 max-w-xl text-sm leading-relaxed text-zinc-500">
+          {item.description}
+        </p>
 
-          <p className="text-sm text-neutral-400 leading-relaxed line-clamp-3 mb-4">
-            {item.description}
+        {stack.length > 0 && (
+          <p className="mt-3 font-mono text-xs text-zinc-600">
+            {visibleStack.join(' / ')}
+            {extraStack > 0 && ` / +${extraStack}`}
           </p>
+        )}
+      </div>
 
-          {/* Tech Stack Badges */}
-          {item.stack && item.stack.length > 0 && (
-            <div className="flex flex-wrap gap-2 mt-3">
-              {item.stack.slice(0, 4).map((tech) => (
-                <span
-                  key={tech}
-                  className="inline-block px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-neutral-300 group-hover:border-purple-500/30 transition-colors"
-                >
-                  {tech}
-                </span>
-              ))}
-              {item.stack.length > 4 && (
-                <span className="inline-block px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-neutral-300 group-hover:border-purple-500/30 transition-colors">
-                  +{item.stack.length - 4} more
-                </span>
-              )}
-            </div>
-          )}
-        </div>
+      {/* Arrow */}
+      <div
+        className="flex h-10 w-10 items-center justify-center justify-self-end rounded-full border border-white/10 text-zinc-500 transition-all duration-300 group-hover:rotate-45 group-hover:border-accent group-hover:bg-accent group-hover:text-ink"
+        aria-hidden="true"
+      >
+        <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
       </div>
     </a>
   );

@@ -19,7 +19,7 @@ const NAV_ITEMS = [
 export const FloatingDock = memo(() => {
   return (
     <nav
-      className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2 px-4 py-3 rounded-2xl glass border border-white/10 shadow-2xl backdrop-blur-xl bg-black/40"
+      className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 flex items-center gap-1 px-2.5 py-2.5 rounded-full glass backdrop-blur-xl bg-ink/80"
       aria-label="Main navigation"
     >
       {NAV_ITEMS.map((item) => (
@@ -29,12 +29,12 @@ export const FloatingDock = memo(() => {
           aria-describedby={`tooltip-${item.path}`}
           className={({ isActive }) =>
             `
-                            relative flex items-center justify-center p-3 rounded-xl transition-all duration-300
+                            relative flex items-center justify-center p-3 rounded-full transition-all duration-300
                             hover:bg-white/10 group
                             ${
                               isActive
-                                ? "bg-white/15 text-white shadow-lg shadow-purple-500/20"
-                                : "text-neutral-400 hover:text-white"
+                                ? "bg-accent text-ink"
+                                : "text-zinc-500 hover:text-white"
                             }
                         `
           }
@@ -47,7 +47,7 @@ export const FloatingDock = memo(() => {
               {/* Tooltip */}
               <span
                 id={`tooltip-${item.path}`}
-                className="absolute -top-10 left-1/2 -translate-x-1/2 px-2 py-1 bg-neutral-900 text-white text-xs rounded-md opacity-0 group-hover:opacity-100 transition-opacity duration-200 whitespace-nowrap border border-white/10 pointer-events-none"
+                className="absolute -top-11 left-1/2 -translate-x-1/2 px-3 py-1.5 bg-paper text-ink font-mono text-[10px] uppercase tracking-[0.2em] rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-200 whitespace-nowrap pointer-events-none"
                 role="tooltip"
               >
                 {item.label}
@@ -56,7 +56,7 @@ export const FloatingDock = memo(() => {
               {/* Active indicator dot */}
               {isActive && (
                 <span
-                  className="absolute bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 bg-white rounded-full"
+                  className="absolute bottom-0.5 left-1/2 -translate-x-1/2 w-1 h-1 bg-ink/70 rounded-full"
                   aria-hidden="true"
                 />
               )}

@@ -8,7 +8,7 @@ const Portfolio = memo(() => {
   if (data.loading) {
     return (
       <div
-        className="flex items-center justify-center min-h-screen"
+        className="flex items-center justify-center min-h-[70vh]"
         role="status"
         aria-label="Loading portfolio"
       >
@@ -22,7 +22,7 @@ const Portfolio = memo(() => {
   if (data.error && !data.name) {
     return (
       <div
-        className="flex items-center justify-center min-h-screen"
+        className="flex items-center justify-center min-h-[70vh]"
         role="alert"
         aria-label="Error loading portfolio"
       >
@@ -31,23 +31,28 @@ const Portfolio = memo(() => {
     );
   }
 
+  const count = String(data.portfolio.length).padStart(2, '0');
+
   return (
-    <div className="max-w-5xl mx-auto space-y-12 pb-20 animate-fade-in">
+    <div className="mx-auto w-full max-w-6xl pb-16 animate-fade-in">
       {/* Header */}
-      <section className="space-y-3">
-        <h1 className="text-3xl md:text-4xl font-bold text-white">Portfolio</h1>
-        <p className="text-neutral-400 max-w-2xl">
+      <section className="pb-12 pt-8 lg:pt-12">
+        <p className="eyebrow">
+          index — selected projects <span className="text-accent">({count})</span>
+        </p>
+        <h1 className="mt-4 text-5xl font-bold tracking-tight text-paper sm:text-6xl">
+          Portfolio
+        </h1>
+        <p className="mt-5 max-w-xl leading-relaxed text-zinc-400">
           A collection of projects, apps, and experiments I've worked on.
         </p>
       </section>
 
-      {/* Projects Grid */}
-      <section aria-label="Portfolio projects">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {data.portfolio.map((item, index) => (
-            <PortfolioCard key={`${item.title}-${index}`} item={item} index={index} />
-          ))}
-        </div>
+      {/* Projects Index */}
+      <section aria-label="Portfolio projects" className="border-t border-white/10">
+        {data.portfolio.map((item, index) => (
+          <PortfolioCard key={`${item.title}-${index}`} item={item} index={index} />
+        ))}
       </section>
     </div>
   );
