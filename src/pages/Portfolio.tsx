@@ -38,7 +38,7 @@ const Portfolio = memo(() => {
       {/* Header */}
       <section className="pb-12 pt-8 lg:pt-12">
         <p className="eyebrow">
-          index — selected projects <span className="text-accent">({count})</span>
+          selected projects <span className="text-accent">({count})</span>
         </p>
         <h1 className="mt-4 text-5xl font-bold tracking-tight text-paper sm:text-6xl">
           Portfolio
@@ -48,12 +48,21 @@ const Portfolio = memo(() => {
         </p>
       </section>
 
-      {/* Projects Index */}
-      <section aria-label="Portfolio projects" className="border-t border-white/10">
+      {/* Projects Grid */}
+      <section
+        aria-label="Portfolio projects"
+        className="grid grid-cols-1 gap-5 md:grid-cols-3"
+      >
         {data.portfolio.map((item, index) => (
           <PortfolioCard key={`${item.title}-${index}`} item={item} index={index} />
         ))}
       </section>
+
+      {data.portfolio.length === 0 && (
+        <p className="border-t border-white/10 pt-10 font-mono text-sm text-zinc-600">
+          no projects indexed yet — check back soon.
+        </p>
+      )}
     </div>
   );
 });
