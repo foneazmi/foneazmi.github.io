@@ -1,4 +1,4 @@
-import{i as e,n as t,o as n,s as r,t as i}from"./index-BHFy1fhS.js";import{t as a}from"./SEO-CP2jQQgk.js";var o=e(`arrow-up-right`,[[`path`,{d:`M7 7h10v10`,key:`1tivn9`}],[`path`,{d:`M7 17 17 7`,key:`1vkiza`}]]),s=r(n(),1),c=t(),l=(0,s.memo)(({item:e,index:t})=>{let n=!!e.image&&!e.text,r=e.text||e.icon;return(0,c.jsxs)(`a`,{href:e.link||`#`,target:e.link?`_blank`:void 0,rel:e.link?`noreferrer noopener`:void 0,className:`
+import{i as e,n as t,o as n,s as r,t as i}from"./index-C-UJyMjE.js";import{t as a}from"./SEO-BYch9vcE.js";var o=e(`arrow-up-right`,[[`path`,{d:`M7 7h10v10`,key:`1tivn9`}],[`path`,{d:`M7 17 17 7`,key:`1vkiza`}]]),s=r(n(),1),c=t(),l=(0,s.memo)(({item:e,index:t})=>{let n=!!e.image&&!e.text,r=e.text||e.icon,i=e.link?.startsWith(`/`);return(0,c.jsxs)(`a`,{href:e.link||`#`,target:e.link&&!i?`_blank`:void 0,rel:e.link&&!i?`noreferrer noopener`:void 0,className:`
                 group relative flex flex-col h-full rounded-3xl overflow-hidden
                 glass-panel border border-white/5 hover:border-purple-500/30
                 transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl hover:shadow-purple-500/10
