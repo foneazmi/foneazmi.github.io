@@ -33,6 +33,9 @@ export const PortfolioCard = memo(({ item, index }: PortfolioCardProps) => {
               alt={item.title}
               className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700"
               loading="lazy"
+              decoding="async"
+              width={640}
+              height={480}
             />
           </>
         ) : (

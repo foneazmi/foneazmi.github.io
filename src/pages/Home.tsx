@@ -1,4 +1,4 @@
-import { memo, useCallback, useState } from "react";
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useMe } from "@/context/MeContext";
 import {
   IconGitHub,
@@ -9,6 +9,7 @@ import {
 } from "@/components/common/Icons";
 import { MapPin } from "lucide-react";
 import { Marquee } from "@/components/common/Marquee";
+import { SEO } from "@/components/common/SEO";
 import type { Contact } from "@/types";
 
 // Helper for conditional icon rendering
@@ -47,11 +48,27 @@ const getContactLabel = (type: Contact["type"]): string => {
 const Home = memo(() => {
   const data = useMe();
   const [isWaving, setIsWaving] = useState(false);
+  const waveTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(
+    () => () => {
+      if (waveTimeout.current !== null) {
+        clearTimeout(waveTimeout.current);
+      }
+    },
+    [],
+  );
 
   const triggerWave = useCallback(() => {
+    if (waveTimeout.current !== null) {
+      clearTimeout(waveTimeout.current);
+    }
+
     setIsWaving(true);
-    const timeoutId = setTimeout(() => setIsWaving(false), 2000);
-    return () => clearTimeout(timeoutId);
+    waveTimeout.current = setTimeout(() => {
+      setIsWaving(false);
+      waveTimeout.current = null;
+    }, 2000);
   }, []);
 
   if (data.loading) {
@@ -68,8 +85,6 @@ const Home = memo(() => {
     );
   }
 
-  // Offline-first: Show error only if we have no data at all
-  // If API fails but we have cached data, show the cached data instead
   if (data.error && !data.name) {
     return (
       <div
@@ -84,10 +99,18 @@ const Home = memo(() => {
     );
   }
 
-  const enabledContacts = data.contacts.filter((c) => c.enable);
+  const enabledContacts = useMemo(
+    () => data.contacts.filter((contact) => contact.enable),
+    [data.contacts],
+  );
 
   return (
     <div className="space-y-16 pb-20">
+      <SEO
+        title={`${data.name} | ${data.job}`}
+        description="Portfolio of Farkhan Azmi, a software engineer building web, mobile, and full-stack applications."
+        path="/"
+      />
       {/* Hero Section with Marquee Background */}
       <section className="relative min-h-[70vh] flex items-center">
         {/* X-Crossing Marquee Background */}
@@ -116,6 +139,9 @@ const Home = memo(() => {
                 alt={data.name}
                 className="relative w-40 h-40 rounded-4xl object-cover shadow-2xl ring-4 ring-white dark:ring-neutral-900 z-10"
                 loading="eager"
+                fetchPriority="high"
+                width={160}
+                height={160}
               />
               <div
                 className={`absolute bottom-2 right-2 z-20 p-2 rounded-2xl bg-white/15 text-white shadow-lg shadow-purple-500/20 glass backdrop-blur-xl`}

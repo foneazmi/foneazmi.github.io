@@ -1,6 +1,7 @@
 import { memo } from 'react';
 import { useMe } from '@/context/MeContext';
 import { ExperienceItem } from '@/components/features/ExperienceItem';
+import { SEO } from '@/components/common/SEO';
 
 const Experience = memo(() => {
   const data = useMe();
@@ -17,8 +18,6 @@ const Experience = memo(() => {
     );
   }
 
-  // Offline-first: Show error only if we have no data at all
-  // If API fails but we have cached data, show the cached data instead
   if (data.error && !data.name) {
     return (
       <div
@@ -33,6 +32,11 @@ const Experience = memo(() => {
 
   return (
     <div className="max-w-3xl mx-auto space-y-8 pb-20 animate-fade-in">
+      <SEO
+        title="Experience | Farkhan Azmi"
+        description="Explore Farkhan Azmi's professional experience in software development, mobile applications, and full-stack engineering."
+        path="/experience"
+      />
       {/* Header */}
       <div className="text-center space-y-4">
         <h1 className="text-3xl md:text-4xl font-bold text-white">

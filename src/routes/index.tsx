@@ -1,23 +1,59 @@
-import { Routes, Route } from 'react-router-dom';
+import { lazy, Suspense } from "react";
+import { Routes, Route } from "react-router-dom";
 import MainLayout from '@/layouts/MainLayout';
-import Home from '@/pages/Home';
-import Portfolio from '@/pages/Portfolio';
-import Experience from '@/pages/Experience';
-import NtpPage from '@/pages/NtpPage';
-import NotFound from '@/pages/NotFound';
+
+const Home = lazy(() => import("@/pages/Home"));
+const Portfolio = lazy(() => import("@/pages/Portfolio"));
+const Experience = lazy(() => import("@/pages/Experience"));
+const NotFound = lazy(() => import("@/pages/NotFound"));
+
+const PageLoading = () => (
+  <div
+    className="flex min-h-[50vh] items-center justify-center text-white/60"
+    role="status"
+    aria-label="Loading page"
+  >
+    Loading…
+  </div>
+);
 
 export const AppRouter = () => {
   return (
     <Routes>
-      {/* NTP is a top-level route — no MainLayout wrapper */}
-      <Route path="ntp" element={<NtpPage />} />
-
       {/* All other routes use MainLayout */}
       <Route path="/" element={<MainLayout />}>
-        <Route index element={<Home />} />
-        <Route path="portfolio" element={<Portfolio />} />
-        <Route path="experience" element={<Experience />} />
-        <Route path="*" element={<NotFound />} />
+        <Route
+          index
+          element={
+            <Suspense fallback={<PageLoading />}>
+              <Home />
+            </Suspense>
+          }
+        />
+        <Route
+          path="portfolio"
+          element={
+            <Suspense fallback={<PageLoading />}>
+              <Portfolio />
+            </Suspense>
+          }
+        />
+        <Route
+          path="experience"
+          element={
+            <Suspense fallback={<PageLoading />}>
+              <Experience />
+            </Suspense>
+          }
+        />
+        <Route
+          path="*"
+          element={
+            <Suspense fallback={<PageLoading />}>
+              <NotFound />
+            </Suspense>
+          }
+        />
       </Route>
     </Routes>
   );

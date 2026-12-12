@@ -1,6 +1,18 @@
-import { memo } from 'react';
-import { useMe } from '@/context/MeContext';
-import { PortfolioCard } from '@/components/features/PortfolioCard';
+import { memo } from "react";
+import { useMe } from "@/context/MeContext";
+import { PortfolioCard } from "@/components/features/PortfolioCard";
+import { SEO } from "@/components/common/SEO";
+
+const PORTFOLIO_IMAGES: Record<string, string> = {
+  "Stock Insight": "/images/frame_9_5uedrbv79w.webp",
+  AppTrack: "/images/frame_5_wbdbksiofg.png",
+  Cake: "/images/cake_BMYgHuVRAy.webp",
+  Scifest: "/images/scifest_JDC8djuw4n.webp",
+  ByCoffee: "/images/by_coffee_vhPTzofjma.webp",
+  ChatBot: "/images/chatbot_wpCbITsdpC.webp",
+  "Parking App": "/images/parking_FakZSCAbe2.webp",
+  "Dark Khan": "/images/dark-khan-java-preview-BH4y.svg",
+};
 
 const Portfolio = memo(() => {
   const data = useMe();
@@ -17,8 +29,6 @@ const Portfolio = memo(() => {
     );
   }
 
-  // Offline-first: Show error only if we have no data at all
-  // If API fails but we have cached data, show the cached data instead
   if (data.error && !data.name) {
     return (
       <div
@@ -33,6 +43,11 @@ const Portfolio = memo(() => {
 
   return (
     <div className="max-w-5xl mx-auto space-y-12 pb-20 animate-fade-in">
+      <SEO
+        title="Portfolio | Farkhan Azmi"
+        description="Explore web, mobile, and software projects by Farkhan Azmi, a software engineer."
+        path="/portfolio"
+      />
       {/* Header */}
       <section className="space-y-3">
         <h1 className="text-3xl md:text-4xl font-bold text-white">Portfolio</h1>
@@ -45,7 +60,14 @@ const Portfolio = memo(() => {
       <section aria-label="Portfolio projects">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {data.portfolio.map((item, index) => (
-            <PortfolioCard key={`${item.title}-${index}`} item={item} index={index} />
+            <PortfolioCard
+              key={`${item.title}-${index}`}
+              item={{
+                ...item,
+                image: item.image ?? PORTFOLIO_IMAGES[item.title],
+              }}
+              index={index}
+            />
           ))}
         </div>
       </section>
@@ -53,6 +75,6 @@ const Portfolio = memo(() => {
   );
 });
 
-Portfolio.displayName = 'Portfolio';
+Portfolio.displayName = "Portfolio";
 
 export default Portfolio;
