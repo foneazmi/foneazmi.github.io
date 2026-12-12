@@ -9,8 +9,9 @@ import { BrowserRouter } from "react-router-dom";
 const redirectPath = sessionStorage.getItem("redirect");
 if (redirectPath) {
   sessionStorage.removeItem("redirect");
-  window.history.replaceState(null, "", redirectPath);
-  window.dispatchEvent(new Event("popstate"));
+  if (redirectPath.startsWith("/") && !redirectPath.startsWith("//")) {
+    window.history.replaceState(null, "", redirectPath);
+  }
 }
 
 createRoot(document.getElementById("root")!).render(

@@ -5,6 +5,7 @@ import MainLayout from '@/layouts/MainLayout';
 const Home = lazy(() => import("@/pages/Home"));
 const Portfolio = lazy(() => import("@/pages/Portfolio"));
 const Experience = lazy(() => import("@/pages/Experience"));
+const Cake = lazy(() => import("@/pages/Cake"));
 const NotFound = lazy(() => import("@/pages/NotFound"));
 
 const PageLoading = () => (
@@ -43,6 +44,14 @@ export const AppRouter = () => {
           element={
             <Suspense fallback={<PageLoading />}>
               <Experience />
+            </Suspense>
+          }
+        />
+        <Route
+          path="cake"
+          element={
+            <Suspense fallback={<PageLoading />}>
+              <Cake />
             </Suspense>
           }
         />
